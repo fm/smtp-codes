@@ -147,6 +147,16 @@ function write_page($name, $title, $description, $body, $card) {
 	file_put_contents($content_dir.'/'.$name, $text);
 }
 
+// Links to the cards further down the page, as [anchor id => label]
+function render_jump_list($items) {
+	if(count($items) === 0) return '';
+	$html = '<ul class="jump-list">'."\n";
+	foreach($items as $id => $label) {
+		$html .= '<li><a href="#'.$id.'">'.$label.'</a></li>'."\n";
+	}
+	return $html.'</ul>'."\n";
+}
+
 // The list of responses for one provider on a code page, or one code on a provider page
 function render_responses($responses) {
 	$content = '';
@@ -189,6 +199,29 @@ foreach(glob($root.'/data/codes/*.json') as $file) {
 }
 $providers = load_json($root.'/data/providers.json');
 $contributors = load_json($root.'/data/contributors.json');
+
+// Clean up each code's provider list: take names from providers.json (the
+// copies in code files drift), merge repeated entries for the same provider,
+// and sort by name ignoring case
+$provider_names = array_column($providers, 'name', 'id');
+foreach($codes as &$code_data) {
+	$merged = [];
+	foreach($code_data['providers'] as $entry) {
+		$id = $entry['id'];
+		if(!isset($provider_names[$id])) {
+			fwrite(STDERR, "Warning: code {$code_data['code']} lists provider \"$id\", which isn't in providers.json\n");
+		}
+		if(isset($merged[$id])) {
+			$merged[$id]['responses'] = array_merge($merged[$id]['responses'], $entry['responses']);
+			continue;
+		}
+		$entry['name'] = $provider_names[$id] ?? $entry['name'];
+		$merged[$id] = $entry;
+	}
+	uasort($merged, fn($a, $b) => strnatcasecmp($a['name'], $b['name']));
+	$code_data['providers'] = array_values($merged);
+}
+unset($code_data);
 
 // Remember Neato's front matter fields, then start content/ from scratch
 $preserved = read_preserved_front_matter($content_dir);
@@ -239,9 +272,6 @@ $all_providers = [];
 // Code pages
 foreach($codes as $data) {
 
-	// Sort providers alphabetically
-	array_multisort(array_column($data['providers'], 'name'), SORT_ASC, $data['providers']);
-
 	$code = $data['code'];
 	$all_codes[] = $code;
 
@@ -251,12 +281,10 @@ foreach($codes as $data) {
 	$content = '<h1>'.$title.'</h1>'."\n";
 	$content .= '<p>'.$data['description'].'</p>'."\n";
 
-	$provider_list = [];
-	foreach($data['providers'] as $provider) {
-		$provider_list[] = '<a href="#'.$provider['id'].'">'.$provider['name'].'</a>';
-	}
 	$content .= '<h2>Providers</h2>'."\n";
-	$content .= '<p>'.implode(' &#183; ', $provider_list).'</p>'."\n";
+	// Short names in the list ("United Internet"); the card keeps the full name
+	$short_names = array_map(fn($name) => preg_replace('/\s*\([^)]*\)$/', '', $name), array_column($data['providers'], 'name', 'id'));
+	$content .= render_jump_list($short_names);
 
 	$content .= '<dl>'."\n";
 	foreach($data['providers'] as $provider) {
@@ -308,12 +336,8 @@ foreach($providers as $provider) {
 		}
 	}
 
-	$code_list = [];
-	foreach(array_keys($provider_codes) as $code) {
-		$code_list[] = '<a href="#'.$code.'">'.$code.'</a>';
-	}
 	$content .= '<h2>Codes</h2>'."\n";
-	$content .= '<p>'.implode(' &#183; ', $code_list).'</p>'."\n";
+	$content .= render_jump_list(array_combine(array_keys($provider_codes), array_keys($provider_codes)));
 
 	if(count($provider_codes) > 0) {
 		$content .= '<dl>'."\n";
