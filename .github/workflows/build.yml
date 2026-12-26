@@ -1,5 +1,13 @@
 name: Build and Deploy
 
+# Generates the Neato site from /data and pushes it to the site's Neato Git
+# repo. A push to that repo's main branch publishes the site.
+#
+# Needs, in Settings → Secrets and variables → Actions:
+#   - variable NEATO_SITE: the Neato site name (the "my-site" in my-site.neato.town)
+#   - secret NEATO_API_KEY: an API key from neato.pub/keys, limited to that site,
+#     with Content access
+
 on:
   workflow_dispatch:
   push:
@@ -11,11 +19,30 @@ on:
       - 'site/**'
       - '.github/workflows/build.yml'
 
+permissions:
+  contents: read
+
+# Never let two deploys push to Neato at the same time
+concurrency:
+  group: neato-deploy
+  cancel-in-progress: false
+
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
+    env:
+      NEATO_SITE: ${{ vars.NEATO_SITE }}
+      NEATO_API_KEY: ${{ secrets.NEATO_API_KEY }}
+
     steps:
+      - name: Check configuration
+        run: |
+          if [ -z "$NEATO_SITE" ] || [ -z "$NEATO_API_KEY" ]; then
+            echo "::error::Set the NEATO_SITE variable and the NEATO_API_KEY secret for this repository."
+            exit 1
+          fi
+
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -24,16 +51,27 @@ jobs:
         with:
           php-version: '8.3'
 
-      - name: Run build script
-        run: php build/build.php
+      # Neato's Git server is HTTPS only and takes the site name as the username
+      # and the API key as the password. The helper reads them from the
+      # environment, so the key never ends up in a URL, a log or on disk.
+      - name: Clone the Neato site
+        run: |
+          git config --global credential.https://git.neato.pub.helper \
+            '!f() { echo "username=$NEATO_SITE"; echo "password=$NEATO_API_KEY"; }; f'
+          git clone "https://git.neato.pub/$NEATO_SITE.git" neato-out
 
-      - name: Commit and push output
+      - name: Generate the site
+        run: php build/build.php --out=neato-out
+
+      - name: Push to Neato
+        working-directory: neato-out
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
-          git add docs/
-          git commit -m "Update static site content" || echo "No changes to commit"
-          git push
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "Update from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push origin HEAD:main
