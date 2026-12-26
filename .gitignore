@@ -1,2 +1,4 @@
 # Mac files
 .DS_Store
+# Generated Neato site (php build/build.php)
+neato-out/
