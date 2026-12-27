@@ -10,6 +10,9 @@ If you plan on making additions or edits to existing SMTP responses, you’ll ne
 
 Feel free to [file an issue](https://github.com/fm/smtp-codes/issues/new) if you don’t feel like dealing with code. If you do not have a GitHub account, you can also submit them via email at [submit@smtp.codes](mailto:submit@smtp.codes?subject=New%20code%20submission&body=Full%20SMTP%20response%3A%0AEmail%20provider%2Fserver%20returning%20the%20code%3A%0AAny%20other%20details%3A)
 
+## Search
+The home page has a search box that matches a code, a provider or a whole pasted bounce message against every response. It runs entirely in the browser (`site/search.js`) on an index that the build writes to [`/search.json`](https://smtp.codes/search.json). That file is also a handy machine-readable copy of the whole dataset. Search links work too: `https://smtp.codes/?q=550+5.7.26`.
+
 ## Deployment
 The site is hosted on [Neato](https://neato.pub). On every push to `main` that touches `data/`, `build/` or `site/`, an Action runs `build/build.php`, which turns the JSON into a Neato site. The Action then pushes that to the site's Neato Git repo, and Neato publishes it.
 
