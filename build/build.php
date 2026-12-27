@@ -419,13 +419,14 @@ $content = str_replace(
 	[substr(md5_file($root.'/site/search.js'), 0, 8), substr(md5($search_json), 0, 8)],
 	file_get_contents($root.'/site/landing.html')
 );
-$content .= '<h2>Codes</h2>'."\n";
+// The ids are link targets for the search's "browse the lists" line
+$content .= '<h2 id="codes">Codes</h2>'."\n";
 $content .= '<ul>'."\n";
 foreach($all_codes as $code) {
 	$content .= '<li><a href="/'.$code.'">'.$code.'</a>'."\n";
 }
 $content .= '</ul>'."\n";
-$content .= '<h2>Providers</h2>'."\n";
+$content .= '<h2 id="providers">Providers</h2>'."\n";
 $content .= '<ul>'."\n";
 foreach($all_providers as $provider_id => $provider_name) {
 	$content .= '<li><a href="/'.$provider_id.'">'.$provider_name.'</a>'."\n";

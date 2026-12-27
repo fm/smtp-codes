@@ -178,6 +178,14 @@ summary:hover {
 }
 
 /* Home page search */
+.search-more {
+	font-size: var(--step--1);
+}
+
+.search-more:empty {
+	display: none;
+}
+
 .search {
 	margin: var(--space-l) 0;
 }

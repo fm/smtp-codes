@@ -21,6 +21,8 @@
 	var input = form.querySelector('textarea');
 	var status = form.querySelector('.search-status');
 	var list = form.querySelector('.search-results');
+	var more = form.querySelector('.search-more');
+	var CONTRIBUTE_URL = 'https://github.com/fm/smtp-codes/blob/main/CONTRIBUTING.md';
 
 	var MAX_RESULTS = 10;
 	var MIN_SCORE = 0.12;
@@ -251,10 +253,61 @@
 		return node;
 	}
 
+	function link(url, text) {
+		var a = el('a', null, text);
+		a.href = url;
+		return a;
+	}
+
+	// The line under the results: every response for the code in the query,
+	// shown with or without results, since a close match can still be the
+	// wrong one and a bounce can be worded unlike anything stored
+	function renderMore(text, links, hasResults) {
+		more.replaceChildren();
+		var lead = hasResults ? 'Not the one? ' : '';
+		var known = {};
+		index.codes.forEach(function (code) { known[code.code] = code.url; });
+		var shortcutUrls = links.map(function (l) { return l.url; });
+
+		var found = unique(codesIn(clean(text)).basic);
+		var listed = found.filter(function (code) { return known[code] && shortcutUrls.indexOf(known[code]) === -1; });
+		var missing = found.filter(function (code) { return !known[code]; });
+
+		if (listed.length) {
+			var shown = listed.slice(0, 3);
+			more.appendChild(document.createTextNode(lead + 'See every documented response for '));
+			shown.forEach(function (code, i) {
+				if (i) more.appendChild(document.createTextNode(i === shown.length - 1 ? ' or ' : ', '));
+				more.appendChild(link(known[code], code));
+			});
+			more.appendChild(document.createTextNode(' →'));
+			return;
+		}
+		// "550" on its own already got a "Go to SMTP code 550" shortcut
+		if (shortcutUrls.length && !missing.length) return;
+
+		if (missing.length) {
+			more.appendChild(document.createTextNode('There are no ' + missing[0] + ' responses here yet. Browse the '));
+			more.appendChild(link('#codes', 'codes'));
+		}
+		else {
+			more.appendChild(document.createTextNode(lead + 'Browse all '));
+			more.appendChild(link('#codes', 'codes'));
+			more.appendChild(document.createTextNode(' and '));
+			more.appendChild(link('#providers', 'providers'));
+		}
+		if (!hasResults || missing.length) {
+			more.appendChild(document.createTextNode(', or '));
+			more.appendChild(link(CONTRIBUTE_URL, 'contribute this one'));
+		}
+		more.appendChild(document.createTextNode('.'));
+	}
+
 	function render(text) {
 		list.replaceChildren();
 		if (!text.trim()) {
 			status.textContent = '';
+			more.replaceChildren();
 			return;
 		}
 
@@ -292,8 +345,9 @@
 			status.textContent = '';
 		}
 		else {
-			status.textContent = 'No matching responses yet. If you know what this one means, please contribute it.';
+			status.textContent = 'No matching responses yet.';
 		}
+		renderMore(text, links, results.length > 0);
 	}
 
 	// One row until there's more to show, then grow to fit (CSS caps it)
