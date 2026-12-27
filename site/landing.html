@@ -3,3 +3,13 @@
 <p>smtp.codes is a collection of SMTP response codes returned by email servers and a guide to help you understand what the SMTP codes that various email servers respond with mean. </p>
 	
 <p>This is super useful when troubleshooting email delivery and a tool every email marketer, deliverability person or email engineer should have in their tool kit. We welcome all <a href="https://github.com/fm/smtp-codes/blob/main/CONTRIBUTING.md" target="_blank">contributions</a>!</p>
+
+<form class="search" role="search" data-index="/search.json?v=SEARCH_JSON_VERSION" onsubmit="return false">
+<label for="search-input">Search by code, provider, or paste a full bounce message</label>
+<textarea id="search-input" rows="1" spellcheck="false" autocomplete="off" placeholder="e.g. 550 5.7.26, gmail, or a whole bounce"></textarea>
+<p class="search-status" aria-live="polite"></p>
+<ol class="search-results"></ol>
+<p class="search-more"></p>
+</form>
+<script src="/assets/search.js?v=SEARCH_JS_VERSION" defer></script>
+

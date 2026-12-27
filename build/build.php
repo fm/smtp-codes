@@ -10,6 +10,8 @@
 //   <out>/content/404.html     hand-made 404 page
 //   <out>/content/assets/      stylesheet and fonts
 //   <out>/content/og/*.png     an Open Graph card for every page (see og.php)
+//   <out>/content/search.json  every response in one flat list, for the home
+//                              page search (site/search.js) and anyone else
 //
 // Usage: php build/build.php [--out=DIR]   (default: neato-out)
 //
@@ -89,6 +91,13 @@ function yaml_value($value) {
 // that come from our data (like "{IP}" in some responses) so they print as-is.
 function escape_drop_ins($html) {
 	return preg_replace('/\{(?=[A-Za-z0-9_.:\/-]+\})/', '{\\', $html);
+}
+
+// Plain text from a description that may hold HTML (<br>, links, entities)
+function search_text($html) {
+	$text = preg_replace('/<br\s*\/?>/i', ' ', $html);
+	$text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+	return trim(preg_replace('/\s+/', ' ', $text));
 }
 
 // "1 code", "7 codes"
@@ -261,13 +270,14 @@ if(!file_exists($out_dir.'/neato.yaml')) {
 }
 
 // Static assets
-foreach(glob($root.'/site/*.{css,woff2}', GLOB_BRACE) as $file) {
+foreach(glob($root.'/site/*.{css,js,woff2}', GLOB_BRACE) as $file) {
 	copy($file, $content_dir.'/assets/'.basename($file));
 }
 copy($root.'/site/404.html', $content_dir.'/404.html');
 
 $all_codes = [];
 $all_providers = [];
+$search_records = [];
 
 // Code pages
 foreach($codes as $data) {
@@ -292,6 +302,17 @@ foreach($codes as $data) {
 		$content .= '<dt id="'.$provider['id'].'">'.$provider['name'].'<span class="top"><a href="#">↑</a></span></dt>'."\n";
 		$content .= render_responses($provider['responses']);
 		$content .= '</div>'."\n";
+
+		foreach($provider['responses'] as $response) {
+			$search_records[] = [
+				'code' => $code,
+				'provider' => $provider['id'],
+				'name' => $provider['name'],
+				'response' => $response['response'],
+				'description' => search_text($response['description'] ?? ''),
+				'url' => '/'.$code.'/#'.$provider['id'],
+			];
+		}
 	}
 	$content .= '</dl>'."\n";
 
@@ -373,15 +394,39 @@ $content .= '</ul>'."\n";
 $card = ['SMTP Codes', 'Contributors', 'The people who have added and corrected SMTP responses on smtp.codes.', plural(count($contributors), 'contributor')];
 write_page('contributors.md', 'Contributors', 'Contributors to the SMTP Codes website', $content, $card);
 
-// Home page
-$content = file_get_contents($root.'/site/landing.html');
-$content .= '<h2>Codes</h2>'."\n";
+// Search index: one record per response, plus the provider list so a search
+// can match a provider's domains (gmail.com finds Google)
+$search_providers = [];
+foreach($providers as $provider) {
+	$search_providers[] = [
+		'id' => $provider['id'],
+		'name' => $provider['name'],
+		'domains' => $provider['domains'] ?? [],
+		'url' => '/'.$provider['id'].'/',
+	];
+}
+$search_json = json_encode([
+	'codes' => array_map(fn($code) => ['code' => $code, 'url' => '/'.$code.'/'], $all_codes),
+	'providers' => $search_providers,
+	'responses' => $search_records,
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+file_put_contents($content_dir.'/search.json', $search_json);
+
+// Home page. Cache-busting versions for the search script and index, since the
+// body can't use Neato's {version:} drop-in (escape_drop_ins escapes it)
+$content = str_replace(
+	['SEARCH_JS_VERSION', 'SEARCH_JSON_VERSION'],
+	[substr(md5_file($root.'/site/search.js'), 0, 8), substr(md5($search_json), 0, 8)],
+	file_get_contents($root.'/site/landing.html')
+);
+// The ids are link targets for the search's "browse the lists" line
+$content .= '<h2 id="codes">Codes</h2>'."\n";
 $content .= '<ul>'."\n";
 foreach($all_codes as $code) {
 	$content .= '<li><a href="/'.$code.'">'.$code.'</a>'."\n";
 }
 $content .= '</ul>'."\n";
-$content .= '<h2>Providers</h2>'."\n";
+$content .= '<h2 id="providers">Providers</h2>'."\n";
 $content .= '<ul>'."\n";
 foreach($all_providers as $provider_id => $provider_name) {
 	$content .= '<li><a href="/'.$provider_id.'">'.$provider_name.'</a>'."\n";
