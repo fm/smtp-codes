@@ -50,7 +50,7 @@
                     ]
                 },
                 {
-                    "response": "550 5.7.1 Unauthenticated email from example.com is not accepted due to domain's DMARC policy. Please contact the administrator of example.com domain if this was a legitimate mail. Please visit https:\/\/support.google.com\/mail\/answer\/2451690 to learn about the DMARC initiative. - gsmtp",
+                    "response": "550 5.7.26 Unauthenticated email from example.com is not accepted due to domain's DMARC policy. Please contact the administrator of example.com domain if this was a legitimate mail. Please visit https:\/\/support.google.com\/mail\/answer\/2451690 to learn about the DMARC initiative. - gsmtp",
                     "description": "The email failed DMARC and you have a reject policy. Make sure your email is authenticated and aligned with SPF and/or DKIM. Contact your email provider for more details on how to configure them.",
                     "links": [
                         "https:\/\/support.google.com\/mail\/answer\/81126"
