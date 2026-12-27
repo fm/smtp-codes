@@ -1,0 +1,19 @@
+{
+    "code": 535,
+    "description": "Authentication failed. The username or password the sending client gave the SMTP server was rejected, so the server refused to accept mail from it. This happens when submitting mail, not between mail servers.",
+    "providers": [
+        {
+            "id": "fastmail",
+            "name": "Fastmail",
+            "responses": [
+                {
+                    "response": "535 5.7.8 Error: authentication failed: authentication failure",
+                    "description": "Fastmail couldn't sign in to the external SMTP server set up for one of the user's sending addresses, usually because its password is wrong or out of date. In Settings → My email addresses, open the address and use Check server settings or Update password.",
+                    "links": [
+                        "https:\/\/www.fastmail.com\/help\/articles\/7010500320655\/why-messages-bounce-back\/"
+                    ]
+                }
+            ]
+        }
+    ]
+}

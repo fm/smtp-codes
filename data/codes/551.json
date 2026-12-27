@@ -43,6 +43,19 @@
                     "links": []
                 }
             ]
+        },
+        {
+            "id": "fastmail",
+            "name": "Fastmail",
+            "responses": [
+                {
+                    "response": "551 5.7.1 Not authorised to send from this header address",
+                    "description": "A Fastmail user tried to send from an address that isn't verified on their account. In Settings → My email addresses, check whether the address is marked Unverified, and set up sending from it before trying again.",
+                    "links": [
+                        "https:\/\/www.fastmail.com\/help\/articles\/7010500320655\/why-messages-bounce-back\/"
+                    ]
+                }
+            ]
         }
     ]
 }

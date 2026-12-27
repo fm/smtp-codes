@@ -72,6 +72,20 @@
                     "links": [
                         "http:\/\/postmaster.comcast.net\/"
                     ]
+                },
+                {
+                    "response": "452 xx.comcast.net comcast Too many emails sent on this session",
+                    "description": "Comcast allows 1,000 messages per SMTP session. Open a new connection for the rest of your messages.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
+                    ]
+                },
+                {
+                    "response": "452 xx.comcast.net comcast Too many recipients for message",
+                    "description": "Comcast allows 100 recipients per message. Split the message into batches of 100 recipients or fewer.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
+                    ]
                 }
             ]
         },

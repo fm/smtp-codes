@@ -231,16 +231,73 @@
             "responses": [
                 {
                     "response": "host xx.comcast.net [x.xx.xx.xx] SMTP error from remote mail server after initial connection: 554 xx.comcast.net comcast x.xx.xx.xx Comcast requires that all mail servers must have a PTR record with a valid Reverse DNS entry. Currently your mail server does not fill that requirement. For more information, refer to: http:\/\/postmaster.comcast.net\/smtp-error-codes.php#554",
-                    "description": "",
+                    "description": "Comcast refuses connections from IPs without valid reverse DNS. Make sure your sending IP (including any IPv6 address you send from) has a PTR record whose hostname resolves back to the same IP.",
                     "links": [
-                        "http:\/\/postmaster.comcast.net\/smtp-error-codes.php#554"
+                        "http:\/\/postmaster.comcast.net\/smtp-error-codes.php#554",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/NCQ2H7AVMYX7IWWXC2A6KSTMYYN4BOSF\/"
                     ]
                 },
                 {
                     "response": "554 xx.comcast.net comcast x.xx.xx.xx Comcast block for spam. Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#BL000000",
-                    "description": "",
+                    "description": "Comcast's own filters have seen mail from your server sent in patterns typical of spam, so your IP is blocked. Mail servers are often shared, so someone else on the same server may have caused it. Fix the outbound spam problem first, then request removal through Comcast's unblock form, which needs the blocked server's IP address. The form is only for BL000000; other BL codes point to third-party blocklists with their own removal processes.",
                     "links": [
-                        "http:\/\/postmaster.comcast.net\/smtp-error-codes.php#BL000000"
+                        "http:\/\/postmaster.comcast.net\/smtp-error-codes.php#BL000000",
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#BL000000",
+                        "https:\/\/spa.xfinity.com\/report"
+                    ]
+                },
+                {
+                    "response": "554 xx.comcast.net comcast x.xx.xx.xx Comcast block for spam. Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#BL000001",
+                    "description": "Your sending IP is listed on Spamhaus ZEN, which Comcast uses to block spam. ZEN also includes dynamically assigned IPs that aren't supposed to send mail directly. Look up your IP on Spamhaus and request removal there. Comcast's BL codes are flags that add up: the last digit is Spamhaus ZEN, the second-to-last Cloudmark CSI, the third-to-last Return Path (now Validity Sender Score), and the fourth-to-last the Vade Threat List. So BL000011 means you're on both CSI and Spamhaus, and BL001111 means all four. Request removal from each list the code includes.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#BL000001",
+                        "https:\/\/check.spamhaus.org",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/O7FPQN5KVMTI7K4VFKUD4HMY55ESLHSC\/"
+                    ]
+                },
+                {
+                    "response": "554 xx.comcast.net comcast x.xx.xx.xx Comcast block for spam. Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#BL000010",
+                    "description": "Your sending IP is listed on Cloudmark Sender Intelligence (CSI), which Comcast uses to block spam. Request a reset through Cloudmark's CSI site. Comcast's BL codes are flags that add up: the last digit is Spamhaus ZEN, the second-to-last Cloudmark CSI, the third-to-last Return Path (now Validity Sender Score), and the fourth-to-last the Vade Threat List. So BL000011 means you're on both CSI and Spamhaus, and BL001111 means all four. Request removal from each list the code includes.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#BL000010",
+                        "http:\/\/csi.cloudmark.com\/reset-request\/"
+                    ]
+                },
+                {
+                    "response": "554 xx.comcast.net comcast x.xx.xx.xx Comcast block for spam. Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#BL000100",
+                    "description": "Your sending IP is listed on the Return Path Reputation Network Blocklist (now Validity Sender Score), which Comcast uses to block spam. Check your IP on Sender Score and request removal there. Comcast's BL codes are flags that add up: the last digit is Spamhaus ZEN, the second-to-last Cloudmark CSI, the third-to-last Return Path (now Validity Sender Score), and the fourth-to-last the Vade Threat List. So BL000011 means you're on both CSI and Spamhaus, and BL001111 means all four. Request removal from each list the code includes.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#BL000100",
+                        "https:\/\/www.senderscore.org\/"
+                    ]
+                },
+                {
+                    "response": "554 xx.comcast.net comcast x.xx.xx.xx Comcast block for spam. Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#BL001000",
+                    "description": "Your sending IP is listed on the Vade Threat List (VTL), which Comcast uses to block spam. Request removal through Vade's abuse site. Comcast's BL codes are flags that add up: the last digit is Spamhaus ZEN, the second-to-last Cloudmark CSI, the third-to-last Return Path (now Validity Sender Score), and the fourth-to-last the Vade Threat List. So BL000011 means you're on both CSI and Spamhaus, and BL001111 means all four. Request removal from each list the code includes.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#BL001000",
+                        "http:\/\/abuse.vadesecure.com\/"
+                    ]
+                },
+                {
+                    "response": "554 xx.comcast.net comcast x.xx.xx.xx Comcast block for spam. Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#ES000001",
+                    "description": "You're sending from a dynamic or residential Comcast IP address. Comcast doesn't allow subscribers to run their own mail servers on residential service, and this block can't be lifted. Send through smtp.comcast.net or webmail instead, or get Comcast business service if you need your own server.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#ES000001"
+                    ]
+                },
+                {
+                    "response": "554 xx.comcast.net comcast x.xx.xx.xx Comcast block for spam. Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#ES000010",
+                    "description": "Comcast thinks your sending IP is dynamic or residential, usually because its reverse DNS doesn't look like a static server hostname. Give the IP a PTR record that follows static naming conventions (for example mail.example.com, not one with the IP address in it).",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#ES000010"
+                    ]
+                },
+                {
+                    "response": "554 xx.comcast.net comcast x.xx.xx.xx PTR lookup failure",
+                    "description": "Comcast found no PTR record for your sending IP (an NXDOMAIN response). Comcast requires every sending IP to have one. Ask whoever controls the IP range to set up reverse DNS.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
                     ]
                 }
             ]
@@ -461,6 +518,57 @@
                     "description": "IP address is suspicious, Titan rejected the email from that suspicious IP",
                     "links": [
                         "https:\/\/support.titan.email\/hc\/en-us\/articles\/35175377981977-Understanding-Incoming-Email-Reject-Codes"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "fastmail",
+            "name": "Fastmail",
+            "responses": [
+                {
+                    "response": "554 <example@example.com>: Recipient address rejected: Relay access denied",
+                    "description": "Fastmail refused to relay the message because the email client didn't authenticate. Check that the client is set up to use authenticated SMTP with the correct Fastmail username and app password.",
+                    "links": [
+                        "https:\/\/www.fastmail.com\/help\/articles\/360058753774\/undelivered-email\/"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "charter",
+            "name": "Charter Spectrum",
+            "responses": [
+                {
+                    "response": "554 impin018.msg.chrl.nc.charter.net cmsmtp x.xx.xx.xx blocked. Please see https:\/\/www.spectrum.net\/support\/internet\/understanding-email-error-codes for more information. AUP#In-1000",
+                    "description": "Charter Spectrum is refusing connections from your sending IP, usually because of its reputation in Charter's Cloudmark filtering. Check your IP's reputation and blocklist status. Charter has no postmaster site and rarely responds to unblock requests.",
+                    "links": [
+                        "https:\/\/www.spectrum.net\/support\/internet\/understanding-email-error-codes",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/U2FV6ZNC4DZEGVQQTQBRWN2RLZDKJG5O\/",
+                        "https:\/\/www.spamresource.com\/2022\/07\/spectrum-brighthouse-charter-time.html"
+                    ]
+                },
+                {
+                    "response": "554 dnvrco-cmimta03 esmtp ESMTP server not available AUP#I-1000",
+                    "description": "The older Roadrunner\/TWC version of Charter's IP block, still possible for rr.com domains. Your IP is being refused at connect, sometimes along with the rest of its range. Check your IP's reputation and blocklist status.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/K4D7ON5FETU7AKKNP2K4FGPJ6ZVO6KVN\/",
+                        "https:\/\/www.spamresource.com\/2022\/07\/spectrum-brighthouse-charter-time.html"
+                    ]
+                },
+                {
+                    "response": "554 p-impin008.msg.pkvw.co.charter.net cmsmtp x.xx.xx.xx blocked AUP#CMBL",
+                    "description": "Your sending IP is on Charter's own blocklist (CMBL), so connections are being refused. Check your IP's reputation and look for any compromised accounts or forwarding sending spam through it.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/JZK6C5WL5DHT4Z7PHBL7TJSBXXY5UTBQ\/",
+                        "https:\/\/www.spamresource.com\/2022\/07\/spectrum-brighthouse-charter-time.html"
+                    ]
+                },
+                {
+                    "response": "554 impin003 charter.net The sending IP x.xx.xx.xx does not have a valid rDNS",
+                    "description": "Charter requires sending IPs to have valid reverse DNS. Make sure your IP has a PTR record whose hostname resolves back to the same IP.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/KM5I2BC42TEGLYTVO4D2HWUU235273KM\/"
                     ]
                 }
             ]

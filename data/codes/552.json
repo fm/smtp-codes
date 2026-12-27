@@ -116,6 +116,13 @@
                     "links": [
                         "http:\/\/postmaster.comcast.net\/"
                     ]
+                },
+                {
+                    "response": "552 xx.comcast.net comcast Message size exceeded",
+                    "description": "Comcast accepts messages of 15 MB or smaller. Reduce the size of the message, for example by linking to large attachments instead of attaching them.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
+                    ]
                 }
             ]
         },

@@ -8,6 +8,24 @@
         ]
     },
     {
+        "id": "charter",
+        "name": "Charter Spectrum",
+        "domains": [
+            "charter.net",
+            "spectrum.net",
+            "rr.com",
+            "roadrunner.com",
+            "twc.com",
+            "brighthouse.com"
+        ],
+        "description": "Charter Communications, branded as Spectrum, is an American cable internet provider that absorbed Time Warner Cable (Roadrunner) and Bright House Networks. Mail to its domains, including dozens of regional rr.com subdomains, is filtered by Cloudmark, and bounces usually carry an AUP# code. Charter doesn't run a postmaster site and rarely responds to unblock requests, so resolving issues usually comes down to fixing your own reputation and sending rate.",
+        "links": [
+            "https:\/\/www.spectrum.net\/support\/internet\/understanding-email-error-codes",
+            "https:\/\/www.spamresource.com\/2022\/07\/spectrum-brighthouse-charter-time.html",
+            "https:\/\/www.spamresource.com\/2019\/10\/charterroadrunner-bounces.html"
+        ]
+    },
+    {
         "id": "cisco",
         "name": "Cisco",
         "description": "Cisco Secure Email is a spam filter, block list, and firewall solution for businesses. Mail is routed through mailservers owned by Cisco (iphmx.com) before it's passed along to the recipient domain's mailservers for final delivery. The recipient is able to manage a lot of delivery settings such a allow lists,so it helps to ask the recipient to run the described debugging tests in the user guide to identify and resolve delivery issues, as there is no way to contact the vendor directly.",
@@ -21,8 +39,20 @@
         ],
         "description": "Comcast (also known as \"Xfinity\") is an American internet service provider that also provides email addresses to its customers. Former customers can still have access to their comcast.net address if they've logged in in the past 90 days, but that also means many of these addresses become inactive over time.",
         "links": [
+            "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors",
+            "https:\/\/spa.xfinity.com\/report",
             "http:\/\/postmaster.comcast.net\/"
         ]
+    },
+    {
+        "id": "earthlink",
+        "name": "EarthLink",
+        "domains": [
+            "earthlink.net",
+            "mindspring.com"
+        ],
+        "description": "EarthLink is an American internet service provider. Inbound mail for its domains, including legacy ones like MindSpring, is filtered by Vade (earthlink-vadesecure.net).",
+        "links": []
     },
     {
         "id": "emailsecuritycloud",
@@ -31,6 +61,20 @@
         "links": [
             "https:\/\/knowledge.broadcom.com\/external\/article\/165144\/smtp-bounce-back-error-codes-for-email-s.html",
             "https:\/\/ipremoval.sms.symantec.com\/"
+        ]
+    },
+    {
+        "id": "fastmail",
+        "name": "Fastmail",
+        "domains": [
+            "fastmail.com",
+            "fastmail.fm"
+        ],
+        "description": "Fastmail is a private email provider specialized in fast, private email hosting. Its team is highly active in IETF workgroups to develop standards for a better email experience.",
+        "links": [
+            "https:\/\/www.fastmail.com\/help\/articles\/7010500320655\/why-messages-bounce-back\/",
+            "https:\/\/www.fastmail.com\/help\/articles\/360060591393\/smtp-stage-spam-checks\/",
+            "https:\/\/www.fastmail.com\/help\/articles\/360058753774\/undelivered-email\/"
         ]
     },
     {
@@ -303,6 +347,18 @@
             "https:\/\/postmaster.web.de",
             "https:\/\/postmaster.web.de\/en\/contact"
         ]
+    },
+    {
+        "id": "virginmedia",
+        "name": "Virgin Media",
+        "domains": [
+            "virginmedia.com",
+            "ntlworld.com",
+            "blueyonder.co.uk",
+            "virgin.net"
+        ],
+        "description": "Virgin Media is a UK broadband provider. Since 2026 its consumer mail domains have been hosted by Atmail (atmailcloud.com). For delivery problems, contact the Atmail Cloud postmaster rather than Virgin Media.",
+        "links": []
     },
     {
         "id": "yahoo",

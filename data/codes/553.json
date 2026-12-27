@@ -45,6 +45,16 @@
                         "https:\/\/check.spamhaus.org",
                         "https:\/\/senders.yahooinc.com\/smtp-error-codes"
                     ]
+                },
+                {
+                    "response": "553 5.7.2 [TSS09] All messages from x.xx.xx.xx will be permanently deferred; Retrying will NOT succeed. See https:\/\/postmaster.yahooinc.com\/error-codes",
+                    "description": "Yahoo has blocked your sending IP entirely. It's common on newly acquired IP ranges with a bad history from a previous owner, as well as after spam or complaint problems. Retrying won't help. Fix the underlying issue, then request a review through the Yahoo Sender Hub.",
+                    "links": [
+                        "https:\/\/senders.yahooinc.com\/smtp-error-codes",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/6QYPC3UPW2V6ROZF6R4SS3XR72HFKUV3\/",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/N3YTSKU7HMGQUWUMA2TUSTUYQXFIF7HC\/",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-yahoo-mail.html"
+                    ]
                 }
             ]
         },

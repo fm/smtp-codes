@@ -41,6 +41,14 @@
                     "links": [
                         "https:\/\/support.google.com\/a\/answer\/10032578"
                     ]
+                },
+                {
+                    "response": "421 4.7.0 Temporary System Problem. Try again later (MU). [id] - gsmtp",
+                    "description": "A temporary problem on Gmail's side, not a reputation issue with your mail. Senders have seen it in large numbers during Google service disruptions. Keep retrying as normal; the deferrals should clear once Google resolves the issue.",
+                    "links": [
+                        "https:\/\/www.google.com\/appsstatus",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/H74RVSOZPDMT6I4ALAGF2GX7XABCC2KS\/"
+                    ]
                 }
             ]
         },
@@ -67,6 +75,26 @@
                     "description": "This could indicate one of few problems, either that your emails are generating an excessive amount of complaints from Yahoo users or Yahoo is seeing unsual traffic patterns from your mail servers. It could also mean that your email content contains objectionable content or show characteristics indicative of spam. Another possiblity is that your IP has a poor reputation",
                     "links": [
                         "https:\/\/senders.yahooinc.com\/smtp-error-codes"
+                    ]
+                },
+                {
+                    "response": "421 4.7.0 [TS02] Messages from x.xx.xx.xx temporarily deferred due to user complaints - 4.16.56.1; see http:\/\/postmaster.yahoo.com\/421-ts02.html",
+                    "description": "Yahoo is temporarily deferring mail from your IP because its recipients are reporting it as spam. TS01 and TS02 are the lower tiers of Yahoo's traffic shaping. If complaints don't come down, it can escalate to TSS04 or a permanent TS03 deferral. Slow down, stop mailing unengaged recipients, and make sure you're enrolled in Yahoo's Complaint Feedback Loop.",
+                    "links": [
+                        "https:\/\/senders.yahooinc.com\/smtp-error-codes",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/BKI5HTSPD2DEXST7CWUYCOQY65UQKS4K\/",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/XNOUNLXLVHXUA5U47KD3U2SRHWCPNTY2\/",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-yahoo-mail.html"
+                    ]
+                },
+                {
+                    "response": "421 4.7.1 [TS03] All messages from x.xx.xx.xx will be permanently deferred; Retrying will NOT succeed. See https:\/\/help.yahoo.com\/kb\/postmaster\/SLN3436.html",
+                    "description": "Despite the 4xx code, this is effectively a block: Yahoo will keep deferring everything from this IP, so retrying won't help. It usually follows a reputation problem (complaints, volume spikes, or a new IP with no history). List members recommend stopping all mail from the IP for at least 24 hours, fixing the underlying cause, and then contacting Yahoo through the Sender Hub.",
+                    "links": [
+                        "https:\/\/senders.yahooinc.com\/smtp-error-codes",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/73LJJ6PG65GIOUYIC4SWBOWZCZ2MBREG\/",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/QQPGSFZME2AIX246ZB4KMNRLE5NKD22K\/",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-yahoo-mail.html"
                     ]
                 }
             ]
@@ -214,6 +242,81 @@
                     "description": "Your email couldn't be delivered because the sending IP address doesn't yet have sufficient reputation, as it's new in our system. This rejection is temporary—please try sending your email again later.",
                     "links": [
                         "https:\/\/support.titan.email\/hc\/en-us\/articles\/35175377981977-Understanding-Incoming-Email-Reject-Codes"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "comcast",
+            "name": "Comcast",
+            "responses": [
+                {
+                    "response": "421 xx.comcast.net comcast Try again later - too busy for now",
+                    "description": "Comcast's inbound servers are temporarily refusing connections. This is usually load on Comcast's side rather than a block on your IP. Keep retrying; if it persists for a long time, check that you're within Comcast's published limits (25 simultaneous connections per IP).",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/I5QOIU5KHZ5QW5RNLEOJGUQS2AOGVX6Q\/",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-comcast-xfinity.html"
+                    ]
+                },
+                {
+                    "response": "421 xx.comcast.net comcast x.xx.xx.xx Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#RL000001",
+                    "description": "Comcast is rate limiting your IP based on its SenderScore and authentication. Authenticated senders get between 1,200 recipients an hour (score 0–15) and 60,000 (score 86–100). Without a score, the limit is 120 an hour. Comcast says shortening your retry interval may help, but if your reputation is poor, sending faster or more will make it worse.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#RL000001",
+                        "https:\/\/www.senderscore.org\/",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-comcast-xfinity.html"
+                    ]
+                },
+                {
+                    "response": "421 xx.comcast.net comcast x.xx.xx.xx Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#RL000003",
+                    "description": "Comcast is rate limiting your IP based on its sending history and the quality of that mail. This applies to IPv4 and IPv6. New IPs should start with low volume; the limit goes up daily as the IP builds history. Comcast says shortening your retry interval may help, but if your reputation is poor, sending faster or more will make it worse.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#RL000003",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-comcast-xfinity.html"
+                    ]
+                },
+                {
+                    "response": "421 xx.comcast.net comcast x.xx.xx.xx Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#RL000010",
+                    "description": "Comcast is rate limiting your sending domain (by its DKIM and SPF domains) based on its volume history and recipient feedback. New domains should start with low volume; the limit goes up daily as the domain builds a positive history. Comcast says shortening your retry interval may help, but if your reputation is poor, sending faster or more will make it worse.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#RL000010",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/ONVRQJRXJFSURZQ6IHDXMSZ2VCPAWKVC\/",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-comcast-xfinity.html"
+                    ]
+                },
+                {
+                    "response": "421 xx.comcast.net comcast x.xx.xx.xx Please see http:\/\/postmaster.comcast.net\/smtp-error-codes.php#RL000020",
+                    "description": "Comcast is rate limiting your mail because it isn't authenticated. Set up SPF and DKIM for your sending domain. Comcast says shortening your retry interval may help, but if your reputation is poor, sending faster or more will make it worse.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors#RL000020",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-comcast-xfinity.html"
+                    ]
+                },
+                {
+                    "response": "421 xx.comcast.net comcast Too many sessions opened",
+                    "description": "Comcast allows 25 simultaneous connections per sending IP address, and you've gone over that. Lower your concurrency for comcast.net and retry.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
+                    ]
+                },
+                {
+                    "response": "421 xx.comcast.net comcast Reverse DNS failure : Try again later",
+                    "description": "Comcast couldn't look up your sending IP's reverse DNS, usually because a DNS server responsible for it is misconfigured, down or overloaded (a SERVFAIL). Treat it as a temporary failure and retry, but check that your PTR record resolves reliably.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "virginmedia",
+            "name": "Virgin Media",
+            "responses": [
+                {
+                    "response": "421 Too many concurrent SMTP connections; please try again later.",
+                    "description": "Virgin Media's mail platform (now run by Atmail) is limiting how many connections it accepts from you. Senders have reported getting this even with a single connection per IP since the move to atmailcloud.com in 2026. Reduce concurrency and retry. If it doesn't clear, contact the Atmail Cloud postmaster rather than Virgin Media.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/LYYUTLBJZF3PN3CZV4GN37PYE7X2ZEBX\/"
                     ]
                 }
             ]

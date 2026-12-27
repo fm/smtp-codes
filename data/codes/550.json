@@ -70,6 +70,16 @@
                     "links": [
                         "https:\/\/tools.ietf.org\/html\/rfc2822#appendix-A.6"
                     ]
+                },
+                {
+                    "response": "550 5.7.1 [x:x:x:x::x] Our system has detected that this message does not meet IPv6 sending guidelines regarding PTR records and authentication. Please review https:\/\/support.google.com\/mail\/?p=ipv6_authentication_error for more information.",
+                    "description": "Gmail applies stricter rules to mail sent over IPv6. The sending IPv6 address needs a PTR record whose hostname resolves back to it, and the message needs to pass SPF or DKIM. Adding your IPv6 range to SPF and fixing the PTR usually resolves it. Otherwise, send to Gmail over IPv4.",
+                    "links": [
+                        "https:\/\/support.google.com\/mail\/?p=ipv6_authentication_error",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/B52R3GVDG4CY5A2GOTCAPLCPKKN5TCGI\/",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/JR6DLCZQDA5ARKX7YQ2ISBKENW65KSJG\/",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-gmail-updated.html"
+                    ]
                 }
             ]
         },
@@ -82,6 +92,15 @@
                     "description": "This domain is not hosted at Yahoo. There is little you can do, as it is likely a misconfiguration on the receipient's end.",
                     "links": [
                         "https:\/\/senders.yahooinc.com\/smtp-error-codes"
+                    ]
+                },
+                {
+                    "response": "550 5.7.25 Forward-confirmed reverse DNS failed",
+                    "description": "Yahoo couldn't confirm your sending IP's reverse DNS: the PTR hostname has to resolve back to the same IP. Check that your IP has a non-generic PTR record and that the hostname has a matching A (or AAAA) record.",
+                    "links": [
+                        "https:\/\/senders.yahooinc.com\/smtp-error-codes",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/K7X3TOAUHKFBT54TI3THL3O4RPKFAP3F\/",
+                        "https:\/\/www.spamresource.com\/2026\/10\/isp-deliverability-guide-yahoo-mail.html"
                     ]
                 }
             ]
@@ -149,6 +168,27 @@
                     "links": [
                         "http:\/\/postmaster.comcast.net\/"
                     ]
+                },
+                {
+                    "response": "550 xx.comcast.net comcast Your message could not be delivered due to too many invalid recipients",
+                    "description": "The message went to too many addresses that don't exist at Comcast, so none of the recipients got it. Clean the invalid addresses out of your list and resend.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
+                    ]
+                },
+                {
+                    "response": "550 xx.comcast.net comcast Invalid sender domain",
+                    "description": "Comcast requires every sending domain to have a valid A or MX record, and it couldn't find either for yours. Check the DNS for the domain in your envelope sender.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
+                    ]
+                },
+                {
+                    "response": "550 xx.comcast.net comcast Account not available",
+                    "description": "The Comcast account you're sending to isn't currently available. It may come back, but if this keeps happening, stop sending to the address.",
+                    "links": [
+                        "https:\/\/spa.xfinity.com\/help\/postmaster?faq=comcast-mail-errors"
+                    ]
                 }
             ]
         },
@@ -170,10 +210,11 @@
                 },
                 {
                     "response": "550 5.7.1 Unfortunately, messages from [x.xx.xx.xx] weren't sent. Please contact your Internet service provider since part of their network is on our block list (S3150). You can also refer your provider to http:\/\/mail.live.com\/mail\/troubleshooting.aspx#errors. [#.eop-nam02.prod.protection.outlook.com]",
-                    "description": "This is Microsoft's way of throttling your sending IP, possibly related to IP reputation classification. It should automatically expire on its own and is generally caused by sending too much traffic too fast.",
-                    "description": "This is Microsoft's way of throttling your sending IP, possibly related to IP reputation classification. It should automatically expire on its own and is generally caused by sending too much traffic too fast. You can read the article below that further explains about it.",
+                    "description": "Despite the wording, this usually isn't a real blocklist listing. It's Microsoft's way of throttling your sending IP, often tied to IP reputation. A Microsoft spam analyst explained on mailop that S3150 is what you get when you don't slow down after seeing 4xx deferrals. It generally expires on its own once you reduce volume and sending speed. If it doesn't, request mitigation through Outlook.com sender support.",
                     "links": [
-                        "https:\/\/www.engagor.ai\/resources\/blog\/microsoft-s3150-most-frustrating-error-code"
+                        "https:\/\/www.engagor.ai\/resources\/blog\/microsoft-s3150-most-frustrating-error-code",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/ARTOZAQTBSG4CFTWQKYJ7XVDBFVDBTPJ\/",
+                        "https:\/\/www.spamresource.com\/2023\/04\/isp-deliverability-guide-microsoft-olc.html"
                     ]
                 },
                 {
@@ -896,6 +937,15 @@
                     "links": [
                         "https:\/\/sender.office.com\/"
                     ]
+                },
+                {
+                    "response": "550 5.7.511 Access denied, banned sender[x.xx.xx.xx]. To request removal from this list please forward this message to delist@messaging.microsoft.com. For more information please go to http:\/\/go.microsoft.com\/fwlink\/?LinkId=526653. AS(508)",
+                    "description": "Your sending IP is on Microsoft's banned sender list for Exchange Online. Forward the full bounce to delist@messaging.microsoft.com, or request delisting through Microsoft's sender portal.",
+                    "links": [
+                        "http:\/\/go.microsoft.com\/fwlink\/?LinkId=526653",
+                        "https:\/\/sender.office.com\/",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/W4ESBL4MH3V4SWAKBU3SBJU2O6IJLD4O\/"
+                    ]
                 }
             ]
         },
@@ -1160,6 +1210,89 @@
                     "description": "Your email was rejected because the sending mail server has been sending an unusually high volume of spam or suspicious messages. To protect our users, we block emails from servers that exceed safe sending thresholds.",
                     "links": [
                         "https:\/\/support.titan.email\/hc\/en-us\/articles\/35175377981977-Understanding-Incoming-Email-Reject-Codes"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "fastmail",
+            "name": "Fastmail",
+            "responses": [
+                {
+                    "response": "550 5.1.1 <example@fastmail.com>: Recipient address rejected: User unknown in virtual mailbox table",
+                    "description": "The recipient address doesn't exist at Fastmail. Check the address for typos. If it's correct, the account may have been closed or the address deleted. We also recommend removing the address from your list.",
+                    "links": [
+                        "https:\/\/www.fastmail.com\/help\/articles\/7010500320655\/why-messages-bounce-back\/"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "charter",
+            "name": "Charter Spectrum",
+            "responses": [
+                {
+                    "response": "550 5.1.0 <sender@example.com> sender rejected. Please see https:\/\/www.spectrum.net\/support\/internet\/understanding-email-error-codes for more information. AUP#In-1010",
+                    "description": "Charter Spectrum is rejecting mail based on the sender address or domain rather than the sending IP. Senders have reported this even with full SPF, DKIM and DMARC alignment from shared platforms like Google Workspace. Charter has no postmaster site, and the unblock@charter.net address has reportedly been shut down, so there's little to do beyond checking your domain's reputation and authentication.",
+                    "links": [
+                        "https:\/\/www.spectrum.net\/support\/internet\/understanding-email-error-codes",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/5M6T5ICRISN34MROFERIE3ZGA4I4CY5F\/"
+                    ]
+                },
+                {
+                    "response": "550 5.1.0 <sender@example.com> sender rejected. Please see https:\/\/www.spectrum.net\/support\/internet\/understanding-email-error-codes for more information. AUP#In-1310",
+                    "description": "A Cloudmark rate limit at Charter Spectrum: your sender has been put in a temporary time-out. The 1310, 1320 and 1330 codes are reported to mean timeouts of 5 minutes, 1 hour and 24 hours. Throttle your sending to Spectrum domains and treat it like a deferral, not a hard bounce.",
+                    "links": [
+                        "https:\/\/www.spectrum.net\/support\/internet\/understanding-email-error-codes",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/VASSHE7OTZ4L3PY4CZJPSBCC4ITAIQIY\/",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/KV7PHJO5XHFRJIBFR2BX7ZA7EGKKNTUC\/",
+                        "https:\/\/www.spamresource.com\/2019\/10\/charterroadrunner-bounces.html"
+                    ]
+                },
+                {
+                    "response": "550 5.1.0 sender rejected AUP#I-1310",
+                    "description": "A Cloudmark rate limit at Charter Spectrum (Roadrunner\/TWC): your sender has been put in a short time-out, reportedly 5 minutes. Slow down sending to Spectrum domains and spread it over a longer window. Treat it like a deferral, not a hard bounce.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/LKP563FCR7CWZEMBDG3KPY3FE2LLSH5F\/",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/KV7PHJO5XHFRJIBFR2BX7ZA7EGKKNTUC\/",
+                        "https:\/\/www.spamresource.com\/2019\/10\/charterroadrunner-bounces.html"
+                    ]
+                },
+                {
+                    "response": "550 5.1.0 sender rejected AUP#I-1320",
+                    "description": "A Cloudmark rate limit at Charter Spectrum (Roadrunner\/TWC): your sender has been put in a time-out, reportedly 1 hour. Slow down sending to Spectrum domains and look at whether a reputation issue is behind it. Treat it like a deferral, not a hard bounce.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/LKP563FCR7CWZEMBDG3KPY3FE2LLSH5F\/",
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/KV7PHJO5XHFRJIBFR2BX7ZA7EGKKNTUC\/",
+                        "https:\/\/www.spamresource.com\/2019\/10\/charterroadrunner-bounces.html"
+                    ]
+                },
+                {
+                    "response": "550 5.1.0 sender rejected AUP#I-1330",
+                    "description": "The longest Cloudmark rate limit at Charter Spectrum (Roadrunner\/TWC), reportedly 24 hours. Stop sending to Spectrum domains for the day, then resume at a much slower rate. Don't treat it as a hard bounce.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/KV7PHJO5XHFRJIBFR2BX7ZA7EGKKNTUC\/",
+                        "https:\/\/www.spamresource.com\/2019\/10\/charterroadrunner-bounces.html"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "earthlink",
+            "name": "EarthLink",
+            "responses": [
+                {
+                    "response": "550 5.7.1 Message rejected - OXSUS0001_507",
+                    "description": "EarthLink's filtering (run by Vade) rejected the message after it was sent. The code isn't publicly documented, and senders on mailop have seen it for mail to earthlink.net, mindspring.com and other EarthLink domains. Treat it as a content or reputation block, not an invalid address.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/JU3IVMSRJG5FHLLE63IREKMH6HCW5SR3\/"
+                    ]
+                },
+                {
+                    "response": "550 ERROR: No or mismatched reverse DNS (PTR) entries",
+                    "description": "EarthLink requires your sending IP to have a single PTR record whose hostname resolves back to the same IP. Check your reverse DNS and make sure forward and reverse records match.",
+                    "links": [
+                        "https:\/\/list.sys4.de\/hyperkitty\/list\/mailop@mailop.org\/message\/FTMYSEBI5OFM73CXWGVEA6FAJBQLXBBM\/"
                     ]
                 }
             ]
